@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elbilia Gestion Déléguée Youssoufia — Excellence Éducative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #080f1e;
+  --navy-mid: #0e1f3d;
+  --blue: #132f5c;
+  --blue-bright: #1a4080;
+  --gold: #b8852a;
+  --gold-light: #d4a84a;
+  --gold-pale: #f2e0b6;
+  --gold-shimmer: #f5c842;
+  --cream: #f7f3eb;
+  --white: #ffffff;
+  --text-dark: #0a1220;
+  --text-mid: #3a4a65;
+  --text-light: #7e8ea9;
+  --border: rgba(184,133,42,0.18);
+  --border-light: rgba(0,0,0,0.07);
+  --shadow: 0 20px 60px rgba(8,15,30,0.12);
+  --shadow-gold: 0 12px 40px rgba(184,133,42,0.25);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  color: var(--text-dark);
+  background: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── ANNOUNCE BAR ─── */
+.announce-bar {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1002;
+  height: 38px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-shimmer) 50%, var(--gold) 100%);
+  background-size: 200% auto;
+  animation: barShimmer 4s linear infinite;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  font-size: 12.5px; font-weight: 600; color: var(--navy);
+  letter-spacing: 0.3px;
+}
+.announce-bar .dot { width: 6px; height: 6px; background: var(--navy); border-radius: 50%; opacity: 0.5; animation: blink 2s infinite; }
+@keyframes barShimmer { to { background-position: 200% center; } }
+@keyframes blink { 0%,100%{opacity:0.5;} 50%{opacity:1;} }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 38px; left: 0; width: 100%; z-index: 1000;
+  height: 70px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3.5rem;
+  background: rgba(8,15,30,0.96);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(184,133,42,0.25);
+  transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+nav.scrolled { top: 0; height: 60px; background: rgba(8,15,30,0.99); }
+
+.nav-logo { display: flex; align-items: center; gap: 13px; text-decoration: none; }
+.nav-logo-mark {
+  position: relative; width: 42px; height: 42px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-shimmer));
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px; font-weight: 700; color: var(--navy);
+  letter-spacing: -1px;
+  flex-shrink: 0;
+}
+.nav-logo-mark::after {
+  content: ''; position: absolute; inset: -2px; border-radius: 11px;
+  border: 1px solid rgba(212,168,74,0.3);
+}
+.nav-logo-text .brand { display: block; font-size: 14px; font-weight: 600; color: #fff; letter-spacing: 0.3px; }
+.nav-logo-text .city { display: block; font-size: 10.5px; color: var(--gold-light); letter-spacing: 2.5px; text-transform: uppercase; font-weight: 400; }
+
+.nav-links { display: flex; align-items: center; gap: 2.2rem; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.72); text-decoration: none;
+  font-size: 13px; font-weight: 500; letter-spacing: 0.2px;
+  transition: color 0.2s; padding-bottom: 3px; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -1px; left: 0;
+  width: 0; height: 1px; background: var(--gold-light);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light)) !important;
+  color: var(--navy) !important; padding: 9px 22px !important;
+  border-radius: 7px; font-weight: 600 !important; font-size: 13px !important;
+  letter-spacing: 0.2px; transition: all 0.25s !important;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: var(--shadow-gold); }
+.nav-cta::after { display: none !important; }
+
+.burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.burger span { width: 22px; height: 1.5px; background: #fff; display: block; transition: all 0.3s; }
+
+/* ─── MOBILE NAV ─── */
+.mobile-menu {
+  display: none; position: fixed; top: 108px; left: 0; width: 100%; z-index: 999;
+  background: rgba(8,15,30,0.98); backdrop-filter: blur(20px);
+  padding: 1.5rem 2rem 2rem;
+  border-bottom: 1px solid rgba(184,133,42,0.2);
+  flex-direction: column; gap: 0;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: rgba(255,255,255,0.8); text-decoration: none; font-size: 15px;
+  font-weight: 400; padding: 13px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: block; transition: color 0.2s;
+}
+.mobile-menu a:last-child { border-bottom: none; margin-top: 10px; }
+.mobile-menu a:hover { color: var(--gold-light); }
+.mobile-menu .m-cta {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy) !important; padding: 12px 24px;
+  border-radius: 8px; text-align: center; font-weight: 600;
+}
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  background: var(--navy);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+  padding-top: 108px;
+}
+
+.hero-canvas {
+  position: absolute; inset: 0; overflow: hidden;
+}
+.hero-gradient {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 65% 70% at 65% 35%, rgba(26,64,128,0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 45% at 5% 85%, rgba(184,133,42,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 30% 40% at 95% 10%, rgba(184,133,42,0.08) 0%, transparent 50%);
+}
+.hero-grid-lines {
+  position: absolute; inset: 0; opacity: 0.03;
+  background-image:
+    linear-gradient(rgba(255,255,255,1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+.hero-orb {
+  position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15; pointer-events: none;
+}
+.hero-orb-1 { width: 600px; height: 600px; background: #1a4080; top: -100px; right: -100px; animation: orbFloat 8s ease-in-out infinite; }
+.hero-orb-2 { width: 400px; height: 400px; background: var(--gold); bottom: -150px; left: -100px; animation: orbFloat 10s ease-in-out infinite reverse; }
+@keyframes orbFloat { 0%,100%{transform:translate(0,0);} 50%{transform:translate(20px,-20px);} }
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1240px; margin: 0 auto; padding: 0 3.5rem;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: center;
+  width: 100%;
+}
+
+.hero-left { animation: heroLeft 1s cubic-bezier(0.4,0,0.2,1) both; }
+@keyframes heroLeft { from{opacity:0;transform:translateX(-30px);} to{opacity:1;transform:none;} }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: rgba(184,133,42,0.12); border: 1px solid rgba(184,133,42,0.3);
+  padding: 7px 18px; border-radius: 24px; margin-bottom: 2rem;
+}
+.hero-badge-dot { width: 7px; height: 7px; background: var(--gold-light); border-radius: 50%; animation: pulse 2s infinite; }
+.hero-badge-text { font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); font-weight: 500; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(0.8);} }
+
+h1.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.2rem, 6vw, 5.5rem); font-weight: 700; line-height: 0.95;
+  color: #fff; margin-bottom: 0.8rem; letter-spacing: -1px;
+}
+.hero-title-gold { color: var(--gold-light); font-style: italic; }
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 300; font-style: italic;
+  color: rgba(255,255,255,0.45); margin-bottom: 2rem; letter-spacing: 1px;
+}
+
+.hero-desc {
+  font-size: 14.5px; line-height: 1.9; color: rgba(255,255,255,0.6);
+  max-width: 500px; margin-bottom: 2.8rem; font-weight: 300;
+}
+
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-gold {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy); padding: 14px 30px; border-radius: 9px;
+  font-size: 13.5px; font-weight: 600; text-decoration: none;
+  letter-spacing: 0.3px; transition: all 0.3s; border: none; cursor: pointer;
+  position: relative; overflow: hidden;
+}
+.btn-gold::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: var(--shadow-gold); }
+.btn-gold:hover::before { opacity: 1; }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: transparent; color: rgba(255,255,255,0.85);
+  padding: 13px 28px; border-radius: 9px;
+  font-size: 13.5px; font-weight: 400; text-decoration: none;
+  letter-spacing: 0.3px; transition: all 0.25s;
+  border: 1px solid rgba(255,255,255,0.22);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.4); }
+
+.hero-right {
+  animation: heroRight 1s 0.2s cubic-bezier(0.4,0,0.2,1) both;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+}
+@keyframes heroRight { from{opacity:0;transform:translateX(30px);} to{opacity:1;transform:none;} }
+
+.stat-card {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 16px; padding: 1.8rem 1.5rem;
+  transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+  position: relative; overflow: hidden;
+}
+.stat-card::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.stat-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); border-color: rgba(184,133,42,0.3); }
+.stat-card:hover::before { opacity: 1; }
+.stat-card.gold {
+  background: rgba(184,133,42,0.1); border-color: rgba(184,133,42,0.4);
+}
+.stat-card.gold::before { opacity: 1; }
+.stat-card.wide { grid-column: 1/-1; padding: 1.4rem 1.6rem; }
+
+.snum {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.2rem; font-weight: 700; color: var(--gold-light); line-height: 1;
+}
+.snum-sm { font-size: 1.8rem; }
+.slabel { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 5px; font-weight: 300; }
+.wide-content { display: flex; align-items: center; justify-content: space-around; gap: 1rem; }
+.wide-item { text-align: center; }
+
+/* ─── ARABIC STRIP ─── */
+.arabic-strip {
+  background: linear-gradient(135deg, var(--navy-mid) 0%, var(--blue) 100%);
+  padding: 52px 3.5rem; text-align: center;
+  border-top: 1px solid rgba(184,133,42,0.2);
+  border-bottom: 1px solid rgba(184,133,42,0.2);
+  position: relative; overflow: hidden;
+}
+.arabic-strip::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(184,133,42,0.07) 0%, transparent 70%);
+}
+.arabic-main {
+  font-family: 'Cairo', sans-serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 700; color: #fff; direction: rtl;
+  line-height: 1.6; position: relative;
+}
+.arabic-main span { color: var(--gold-light); }
+.arabic-sub {
+  font-family: 'Cairo', sans-serif;
+  font-size: 1rem; color: rgba(255,255,255,0.45);
+  direction: rtl; margin-top: 10px; position: relative;
+  font-weight: 300; letter-spacing: 0.3px;
+}
+
+/* ─── SECTIONS SHARED ─── */
+section { padding: 110px 3.5rem; }
+.container { max-width: 1240px; margin: 0 auto; }
+
+.section-eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: 14px;
+}
+.section-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); flex-shrink: 0; }
+
+.section-h {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 700; line-height: 1.12; color: var(--navy); margin-bottom: 1rem;
+}
+.section-p { font-size: 15px; line-height: 1.85; color: var(--text-mid); font-weight: 300; max-width: 560px; }
+
+/* ─── ABOUT ─── */
+#about { background: var(--cream); }
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+
+.about-visual { position: relative; }
+.about-img-box {
+  width: 100%; aspect-ratio: 4/3.2;
+  background: linear-gradient(145deg, var(--navy-mid), var(--blue));
+  border-radius: 20px; overflow: hidden; position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.about-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(184,133,42,0.1) 0%, transparent 60%);
+}
+.about-img-pattern {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.about-img-center {
+  position: relative; z-index: 1; text-align: center; padding: 2rem;
+}
+.about-img-center .school-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem; font-weight: 700; color: rgba(255,255,255,0.9);
+  line-height: 1.3; margin-bottom: 8px;
+}
+.about-img-center .school-name span { color: var(--gold-light); font-style: italic; }
+.about-img-center .school-group {
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.45); font-weight: 400;
+}
+
+.about-float {
+  position: absolute; bottom: -24px; right: -24px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy); padding: 22px 28px; border-radius: 14px;
+  text-align: center; box-shadow: var(--shadow-gold); z-index: 2;
+}
+.about-float .big {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem; font-weight: 700; line-height: 1; display: block;
+}
+.about-float .sm { font-size: 11px; letter-spacing: 0.5px; font-weight: 600; opacity: 0.8; display: block; margin-top: 2px; }
+
+.about-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 2rem; }
+.pill {
+  display: flex; align-items: center; gap: 9px;
+  background: #fff; border: 1px solid var(--border);
+  padding: 11px 15px; border-radius: 10px;
+  font-size: 13px; font-weight: 500; color: var(--text-dark);
+  transition: all 0.2s;
+}
+.pill:hover { border-color: var(--gold); box-shadow: 0 4px 16px rgba(184,133,42,0.1); }
+.pill-dot { width: 7px; height: 7px; border-radius: 2px; background: var(--gold); flex-shrink: 0; }
+
+.about-quote {
+  margin-top: 2rem; padding: 1.6rem 1.8rem;
+  background: var(--navy); border-radius: 14px;
+  border-left: 3px solid var(--gold);
+}
+.about-quote p {
+  font-size: 13.5px; color: rgba(255,255,255,0.7); line-height: 1.85;
+  font-weight: 300; font-style: italic;
+}
+.about-quote cite {
+  display: block; margin-top: 12px; font-size: 12px;
+  color: var(--gold-light); font-weight: 500; font-style: normal;
+}
+
+/* ─── STATS ─── */
+#stats {
+  background: var(--navy); padding: 72px 3.5rem;
+  border-top: 1px solid rgba(184,133,42,0.15);
+  border-bottom: 1px solid rgba(184,133,42,0.15);
+  position: relative; overflow: hidden;
+}
+#stats::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 50% 100% at 50% 50%, rgba(26,64,128,0.3) 0%, transparent 70%);
+}
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; z-index: 1; }
+.stat-block {
+  padding: 1.8rem 2.5rem; text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  position: relative;
+}
+.stat-block:last-child { border-right: none; }
+.stat-big {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4.2rem; font-weight: 700; color: var(--gold-light); line-height: 1;
+}
+.stat-big sup { font-size: 2rem; vertical-align: super; }
+.stat-lbl { font-size: 12.5px; color: rgba(255,255,255,0.45); margin-top: 9px; font-weight: 300; letter-spacing: 0.3px; }
+
+/* ─── PROGRAMMES ─── */
+#programmes { background: var(--white); }
+
+.prog-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; gap: 2rem; }
+
+.prog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+.prog-card {
+  border: 1px solid var(--border-light); border-radius: 18px;
+  overflow: hidden; transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+  background: var(--white);
+}
+.prog-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(11,29,58,0.12); }
+
+.prog-top {
+  height: 190px; position: relative; display: flex;
+  align-items: flex-end; padding: 1.4rem;
+}
+.prog-top.l0 { background: linear-gradient(155deg, #0d3b6e, #1d6fa5); }
+.prog-top.l1 { background: linear-gradient(155deg, #0d4d2a, #1b7a42); }
+.prog-top.l2 { background: linear-gradient(155deg, #52216a, #8e44ad); }
+.prog-top.l3 { background: linear-gradient(155deg, #7b1818, #c0392b); }
+.prog-top.l4 { background: linear-gradient(155deg, #0d3b6e, #1a5276); }
+.prog-top.l5 { background: linear-gradient(155deg, #0a1628, #162f5e); }
+
+.prog-top-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 60%);
+}
+.prog-age {
+  position: relative; z-index: 1;
+  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+  color: #fff; padding: 5px 14px; border-radius: 20px;
+  font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+}
+.prog-icon { position: absolute; top: 1.3rem; right: 1.3rem; font-size: 2.5rem; z-index: 1; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3)); }
+
+.prog-body { padding: 1.4rem 1.5rem 1.7rem; }
+.prog-title { font-size: 16.5px; font-weight: 600; margin-bottom: 8px; color: var(--text-dark); }
+.prog-desc { font-size: 13px; line-height: 1.75; color: var(--text-mid); font-weight: 300; }
+.prog-meta {
+  margin-top: 12px; display: flex; align-items: center; gap: 6px;
+  font-size: 11.5px; color: var(--gold); font-weight: 500; letter-spacing: 0.2px;
+}
+
+/* ─── VALUES ─── */
+#valeurs { background: var(--cream); }
+
+.values-head { text-align: center; max-width: 650px; margin: 0 auto 3.5rem; }
+.values-head .section-eyebrow { justify-content: center; }
+.values-head .section-eyebrow::before { display: none; }
+
+.values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+
+.val-card {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 16px; padding: 2rem 1.7rem;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  position: relative; overflow: hidden;
+}
+.val-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease;
+}
+.val-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 12px 36px rgba(184,133,42,0.12); }
+.val-card:hover::after { transform: scaleX(1); }
+
+.val-icon {
+  width: 54px; height: 54px; border-radius: 13px;
+  background: linear-gradient(135deg, #fdf0d5, #ffe9b0);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.7rem; margin-bottom: 1.3rem;
+}
+.val-title { font-size: 15.5px; font-weight: 600; color: var(--navy); margin-bottom: 9px; }
+.val-desc { font-size: 13px; line-height: 1.78; color: var(--text-mid); font-weight: 300; }
+
+/* ─── NETWORK ─── */
+#reseau { background: var(--navy); color: #fff; }
+#reseau .section-eyebrow { color: var(--gold-light); }
+#reseau .section-eyebrow::before { background: var(--gold-light); }
+#reseau .section-h { color: #fff; }
+#reseau .section-p { color: rgba(255,255,255,0.55); }
+
+.network-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; margin-top: 3.5rem; }
+
+.net-card {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 16px; padding: 1.8rem 1.6rem;
+  transition: all 0.3s; cursor: default;
+}
+.net-card:hover { background: rgba(255,255,255,0.09); border-color: rgba(184,133,42,0.4); transform: translateY(-3px); }
+.net-card.featured { border-color: rgba(184,133,42,0.55); background: rgba(184,133,42,0.09); }
+.net-card.featured:hover { background: rgba(184,133,42,0.13); }
+
+.net-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold-light); margin-bottom: 9px;
+}
+.net-name { font-size: 14.5px; font-weight: 600; color: #fff; margin-bottom: 7px; }
+.net-desc { font-size: 12.5px; color: rgba(255,255,255,0.47); line-height: 1.65; font-weight: 300; }
+.net-cities { margin-top: 12px; font-size: 11.5px; color: var(--gold-light); font-weight: 500; display: flex; align-items: center; gap: 5px; }
+
+.net-scientific {
+  margin-top: 2rem; padding: 2rem 2.2rem;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 16px; display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;
+}
+.net-sci-label { font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
+.net-sci-title { font-size: 15px; color: #fff; font-weight: 500; }
+.net-sci-div { width: 1px; height: 44px; background: rgba(255,255,255,0.1); flex-shrink: 0; }
+.net-sci-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; font-weight: 300; flex: 1; min-width: 260px; }
+
+/* ─── NEWS ─── */
+#actualites { background: var(--white); }
+
+.news-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 1.5rem; }
+
+.news-card {
+  border: 1px solid var(--border-light); border-radius: 16px; overflow: hidden;
+  transition: all 0.3s; cursor: pointer; background: var(--white);
+}
+.news-card:hover { transform: translateY(-4px); box-shadow: 0 16px 44px rgba(0,0,0,0.08); }
+
+.news-img-wrap { position: relative; overflow: hidden; }
+.news-thumb {
+  width: 100%; display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.news-thumb.tall { height: 240px; }
+.news-thumb.short { height: 150px; }
+.news-bg { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.news-bg.b1 { background: linear-gradient(145deg, var(--navy) 0%, var(--blue-bright) 100%); }
+.news-bg.b2 { background: linear-gradient(145deg, #0a4020, #1e8449); }
+.news-bg.b3 { background: linear-gradient(145deg, #4a1570, #9b59b6); }
+.news-emoji { font-size: 4rem; opacity: 0.35; }
+.news-emoji.sm { font-size: 3rem; }
+.news-tag {
+  position: absolute; top: 1rem; left: 1rem;
+  background: var(--gold); color: var(--navy);
+  font-size: 10.5px; font-weight: 700; padding: 4px 12px;
+  border-radius: 5px; letter-spacing: 0.5px; text-transform: uppercase;
+}
+.news-body { padding: 1.3rem 1.5rem 1.6rem; }
+.news-date { font-size: 11.5px; color: var(--text-light); margin-bottom: 8px; }
+.news-title { font-size: 14.5px; font-weight: 600; line-height: 1.4; color: var(--text-dark); margin-bottom: 8px; }
+.news-desc { font-size: 12.5px; color: var(--text-mid); line-height: 1.65; font-weight: 300; }
+
+/* ─── CONTACT ─── */
+#contact { background: var(--cream); }
+
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+
+.contact-items { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 2.2rem; }
+.contact-row { display: flex; gap: 1rem; align-items: flex-start; }
+.contact-ico {
+  width: 46px; height: 46px; border-radius: 11px;
+  background: var(--navy); color: var(--gold-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.contact-txt h4 { font-size: 12.5px; font-weight: 600; color: var(--text-dark); margin-bottom: 3px; letter-spacing: 0.3px; text-transform: uppercase; }
+.contact-txt p { font-size: 13.5px; color: var(--text-mid); font-weight: 300; line-height: 1.55; }
+
+.contact-form {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 20px; padding: 2.8rem;
+  box-shadow: 0 8px 40px rgba(8,15,30,0.06);
+}
+.form-h { font-size: 20px; font-weight: 600; color: var(--navy); margin-bottom: 1.8rem;
+  font-family: 'Cormorant Garamond', serif; font-size: 1.8rem;
+}
+.fgrp { margin-bottom: 1.2rem; }
+.fgrp label { display: block; font-size: 12px; font-weight: 600; color: var(--text-mid); margin-bottom: 6px; letter-spacing: 0.4px; text-transform: uppercase; }
+.fgrp input, .fgrp select, .fgrp textarea {
+  width: 100%; padding: 12px 15px; border-radius: 9px;
+  border: 1px solid rgba(0,0,0,0.1); font-family: 'Jost', sans-serif;
+  font-size: 14px; color: var(--text-dark); background: var(--white);
+  transition: all 0.2s; outline: none; appearance: none;
+}
+.fgrp input:focus, .fgrp select:focus, .fgrp textarea:focus {
+  border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,133,42,0.1);
+}
+.fgrp textarea { resize: vertical; min-height: 100px; }
+.form-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--navy); color: rgba(255,255,255,0.55);
+  padding: 68px 3.5rem 32px;
+  border-top: 1px solid rgba(184,133,42,0.15);
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3.5rem; margin-bottom: 3.5rem; }
+
+.footer-brand .logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem; font-weight: 700; color: #fff;
+  margin-bottom: 4px;
+}
+.footer-brand .city { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 16px; }
+.footer-brand p { font-size: 13px; line-height: 1.78; font-weight: 300; max-width: 260px; }
+
+.socials { display: flex; gap: 9px; margin-top: 20px; }
+.soc {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.55); font-size: 14px;
+  text-decoration: none; transition: all 0.2s; font-style: normal;
+}
+.soc:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+.footer-col h4 { font-size: 12px; font-weight: 600; color: #fff; margin-bottom: 16px; letter-spacing: 0.8px; text-transform: uppercase; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 9px; }
+.footer-col ul li a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13px; font-weight: 300; transition: color 0.2s; }
+.footer-col ul li a:hover { color: var(--gold-light); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 26px; display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; font-weight: 300;
+}
+.footer-bottom a { color: var(--gold-light); text-decoration: none; }
+
+/* ─── ANIMATE ON SCROLL ─── */
+.aos {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.aos.in { opacity: 1; transform: none; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  nav, section, .arabic-strip, #stats, footer { padding-left: 2rem; padding-right: 2rem; }
+  .hero-content { padding: 0 2rem; gap: 3.5rem; }
+  .prog-grid { grid-template-columns: 1fr 1fr; }
+  .values-grid { grid-template-columns: 1fr 1fr; }
+  .network-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+
+@media (max-width: 800px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  .burger { display: flex; }
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-float { bottom: -16px; right: -10px; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .stats-row .stat-block:nth-child(2) { border-right: none; }
+  .news-grid { grid-template-columns: 1fr; }
+  .prog-header { flex-direction: column; align-items: flex-start; }
+  section { padding: 72px 1.5rem; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+
+@media (max-width: 560px) {
+  .prog-grid, .values-grid, .network-grid { grid-template-columns: 1fr; }
+  .about-pills { grid-template-columns: 1fr; }
+  .form-row2 { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .net-scientific { flex-direction: column; }
+  .net-sci-div { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Announce Bar -->
+<div class="announce-bar">
+  <span class="dot"></span>
+  📢 Inscriptions ouvertes — Année scolaire 2025–2026 · Places limitées
+  <span class="dot"></span>
+</div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">E</div>
+    <div class="nav-logo-text">
+      <span class="brand">Elbilia Gestion Déléguée</span>
+      <span class="city">Youssoufia · Maroc</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#about">Notre École</a></li>
+    <li><a href="#programmes">Programmes</a></li>
+    <li><a href="#valeurs">Valeurs</a></li>
+    <li><a href="#reseau">Réseau EDC</a></li>
+    <li><a href="#actualites">Actualités</a></li>
+    <li><a href="#contact" class="nav-cta">Nous Rejoindre</a></li>
+  </ul>
+
+  <div class="burger" id="burger" aria-label="Menu" role="button">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<nav class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mob-link">Notre École</a>
+  <a href="#programmes" class="mob-link">Programmes</a>
+  <a href="#valeurs" class="mob-link">Valeurs</a>
+  <a href="#reseau" class="mob-link">Réseau EDC</a>
+  <a href="#actualites" class="mob-link">Actualités</a>
+  <a href="#contact" class="m-cta">✦ Nous Rejoindre</a>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-canvas">
+    <div class="hero-gradient"></div>
+    <div class="hero-grid-lines"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        <span class="hero-badge-text">Réseau EDC — Gestion Déléguée</span>
+      </div>
+
+      <h1 class="hero-title">
+        Elbilia<br>
+        <span class="hero-title-gold">Youssoufia</span>
+      </h1>
+      <p class="hero-tagline">Excellence · Innovation · Avenir</p>
+
+      <p class="hero-desc">
+        Établissement scolaire d'excellence de la ville de Youssoufia, opéré sous gestion déléguée du Groupe EDC — leader national de l'éducation privée au Maroc, avec plus de 30 établissements et 17 000 élèves à travers le Royaume.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#contact" class="btn-gold">✦ &nbsp;Prendre Rendez-vous</a>
+        <a href="#about" class="btn-ghost">Découvrir l'École →</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="stat-card gold">
+        <div class="snum">100<span class="snum-sm">%</span></div>
+        <div class="slabel">Taux de réussite au Baccalauréat</div>
+      </div>
+      <div class="stat-card">
+        <div class="snum">3</div>
+        <div class="slabel">Langues d'enseignement</div>
+      </div>
+      <div class="stat-card">
+        <div class="snum">+80<span class="snum-sm">%</span></div>
+        <div class="slabel">Mentions obtenues au Bac</div>
+      </div>
+      <div class="stat-card">
+        <div class="snum">60<span class="snum-sm">+</span></div>
+        <div class="slabel">Ans d'histoire du Groupe EDC</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Arabic Strip -->
+<div class="arabic-strip">
+  <div class="arabic-main">
+    مدرسة <span>البيليا للتدبير المفوَّض</span> — مدينة اليوسفية
+  </div>
+  <div class="arabic-sub">التميز التربوي في خدمة أبناء اليوسفية — منهج ثنائي اللغة وفق أعلى المعايير الوطنية والدولية</div>
+</div>
+
+<!-- About -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual aos">
+        <div class="about-img-box">
+          <div class="about-img-overlay"></div>
+          <div class="about-img-pattern"></div>
+          <div class="about-img-center">
+            <div class="school-name">
+              Elbilia Gestion Déléguée<br>
+              <span>Youssoufia</span>
+            </div>
+            <div class="school-group">Groupe EDC — Maroc</div>
+          </div>
+        </div>
+        <div class="about-float">
+          <span class="big">+17K</span>
+          <span class="sm">Élèves dans le réseau</span>
+        </div>
+      </div>
+
+      <div class="aos">
+        <div class="section-eyebrow">Qui Sommes-Nous</div>
+        <h2 class="section-h">Une école<br>d'exception à<br>Youssoufia</h2>
+        <p class="section-p">
+          Établissement sous gestion déléguée du Groupe EDC — <em>Education Development Company</em>, opérateur national leader de l'éducation privée au Maroc. Notre école offre un enseignement bilingue de haute qualité, ancré dans les réalités de la région, soutenu par l'expertise et les ressources d'un groupe national reconnu.
+        </p>
+
+        <div class="about-pills">
+          <div class="pill"><span class="pill-dot"></span>Gestion Déléguée EDC</div>
+          <div class="pill"><span class="pill-dot"></span>Curriculum Bilingue Marocain</div>
+          <div class="pill"><span class="pill-dot"></span>Maternelle → Lycée</div>
+          <div class="pill"><span class="pill-dot"></span>Équipe certifiée & qualifiée</div>
+          <div class="pill"><span class="pill-dot"></span>Comité scientifique EDC</div>
+          <div class="pill"><span class="pill-dot"></span>Technologie éducative avancée</div>
+        </div>
+
+        <div class="about-quote">
+          <p>"Notre mission à Youssoufia est de rendre l'excellence éducative accessible à tous les enfants de la région, en combinant les meilleures pratiques pédagogiques nationales et internationales avec un ancrage local fort."</p>
+          <cite>— Direction de l'Établissement, Youssoufia</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-block aos">
+        <div class="stat-big" data-target="30" data-suffix="+">30+</div>
+        <div class="stat-lbl">Établissements dans le réseau EDC</div>
+      </div>
+      <div class="stat-block aos">
+        <div class="stat-big" data-target="17" data-suffix="K+">17K+</div>
+        <div class="stat-lbl">Élèves formés chaque année</div>
+      </div>
+      <div class="stat-block aos">
+        <div class="stat-big" data-target="100" data-suffix="%">100%</div>
+        <div class="stat-lbl">Taux de réussite au Baccalauréat</div>
+      </div>
+      <div class="stat-block aos">
+        <div class="stat-big" data-target="60" data-suffix="+">60+</div>
+        <div class="stat-lbl">Années d'histoire et d'expérience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Programmes -->
+<section id="programmes">
+  <div class="container">
+    <div class="prog-header">
+      <div>
+        <div class="section-eyebrow">Nos Cycles</div>
+        <h2 class="section-h">Du préscolaire<br>au lycée</h2>
+      </div>
+      <p style="max-width:350px;font-size:14px;color:var(--text-mid);line-height:1.8;font-weight:300;text-align:right;">
+        Un parcours éducatif complet et cohérent, guidé par les meilleurs standards pédagogiques marocains et internationaux.
+      </p>
+    </div>
+
+    <div class="prog-grid">
+      <div class="prog-card aos">
+        <div class="prog-top l0">
+          <div class="prog-top-overlay"></div>
+          <span class="prog-age">2 – 4 ans</span>
+          <span class="prog-icon">🌱</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">Préscolaire — Maternelle</h3>
+          <p class="prog-desc">Éveil sensoriel, moteur et langagier dans un environnement bienveillant et stimulant. Premiers apprentissages en arabe et en français.</p>
+          <div class="prog-meta">✦ Bilinguisme dès la petite enfance</div>
+        </div>
+      </div>
+
+      <div class="prog-card aos">
+        <div class="prog-top l1">
+          <div class="prog-top-overlay"></div>
+          <span class="prog-age">6 – 12 ans</span>
+          <span class="prog-icon">📚</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">Primaire</h3>
+          <p class="prog-desc">Consolidation des fondamentaux en maths, sciences, arabe, français et anglais. Pédagogie active et approche par projets interdisciplinaires.</p>
+          <div class="prog-meta">✦ 3 langues dès le cycle primaire</div>
+        </div>
+      </div>
+
+      <div class="prog-card aos">
+        <div class="prog-top l2">
+          <div class="prog-top-overlay"></div>
+          <span class="prog-age">12 – 15 ans</span>
+          <span class="prog-icon">🔬</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">Collège</h3>
+          <p class="prog-desc">Approfondissement des disciplines, développement de l'esprit critique et des soft skills. Clubs parascolaires et activités sportives encadrées.</p>
+          <div class="prog-meta">✦ Préparation au Brevet National</div>
+        </div>
+      </div>
+
+      <div class="prog-card aos">
+        <div class="prog-top l3">
+          <div class="prog-top-overlay"></div>
+          <span class="prog-age">15 – 18 ans</span>
+          <span class="prog-icon">🎓</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">Lycée</h3>
+          <p class="prog-desc">Filières scientifiques, littéraires et économiques. Accompagnement personnalisé vers le Baccalauréat marocain avec 100% de réussite.</p>
+          <div class="prog-meta">✦ 100% de réussite au Bac</div>
+        </div>
+      </div>
+
+      <div class="prog-card aos">
+        <div class="prog-top l4">
+          <div class="prog-top-overlay"></div>
+          <span class="prog-age">Extrascolaire</span>
+          <span class="prog-icon">⚽</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">Clubs & Activités</h3>
+          <p class="prog-desc">Sport, arts, robotique, théâtre, débat et citoyenneté. Un épanouissement global au-delà des matières académiques traditionnelles.</p>
+          <div class="prog-meta">✦ Développement holistique</div>
+        </div>
+      </div>
+
+      <div class="prog-card aos">
+        <div class="prog-top l5">
+          <div class="prog-top-overlay"></div>
+          <span class="prog-age">Soutien</span>
+          <span class="prog-icon">💡</span>
+        </div>
+        <div class="prog-body">
+          <h3 class="prog-title">Cours de Soutien</h3>
+          <p class="prog-desc">Cours du soir, préparation aux examens nationaux et cours de langues. Un accompagnement personnalisé pour chaque profil d'élève.</p>
+          <div class="prog-meta">✦ Suivi individualisé</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section id="valeurs">
+  <div class="container">
+    <div class="values-head">
+      <div class="section-eyebrow">Nos Fondements</div>
+      <h2 class="section-h">ADN pédagogique<br>d'Elbilia Youssoufia</h2>
+      <p class="section-p" style="margin:0 auto;text-align:center;">Des valeurs forgées par plus de 60 ans d'expérience éducative au Maroc, au service de chaque enfant de Youssoufia.</p>
+    </div>
+
+    <div class="values-grid">
+      <div class="val-card aos">
+        <div class="val-icon">🎯</div>
+        <h3 class="val-title">Excellence Académique</h3>
+        <p class="val-desc">Des résultats parmi les meilleurs de la région, grâce à des enseignants qualifiés et des méthodes pédagogiques éprouvées.</p>
+      </div>
+      <div class="val-card aos">
+        <div class="val-icon">💬</div>
+        <h3 class="val-title">Multilinguisme</h3>
+        <p class="val-desc">Maîtrise de l'arabe, du français et de l'anglais dès le plus jeune âge — un atout majeur pour l'avenir de nos élèves.</p>
+      </div>
+      <div class="val-card aos">
+        <div class="val-icon">🌱</div>
+        <h3 class="val-title">Éco-Citoyenneté</h3>
+        <p class="val-desc">Former des citoyens conscients et responsables, attachés à leur environnement naturel et à leur communauté locale.</p>
+      </div>
+      <div class="val-card aos">
+        <div class="val-icon">🚀</div>
+        <h3 class="val-title">Innovation Pédagogique</h3>
+        <p class="val-desc">Intégration des outils numériques, apprentissage par projets et développement des compétences du 21ème siècle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Network -->
+<section id="reseau">
+  <div class="container">
+    <div class="section-eyebrow">Réseau National</div>
+    <h2 class="section-h">Elbilia Youssoufia<br>au cœur du Groupe EDC</h2>
+    <p class="section-p">
+      Notre établissement fait partie du réseau bilingue Elbilia Gestion Déléguée, présent dans les principales villes du Royaume.
+    </p>
+
+    <div class="network-grid">
+      <div class="net-card featured aos">
+        <div class="net-logo">★ Notre Établissement</div>
+        <div class="net-name">Elbilia Gestion Déléguée Youssoufia</div>
+        <div class="net-desc">Curriculum bilingue marocain, du préscolaire au lycée, au cœur de la ville de Youssoufia.</div>
+        <div class="net-cities">📍 Youssoufia — Province de Youssoufia, Maroc</div>
+      </div>
+      <div class="net-card aos">
+        <div class="net-logo">Elbilia International</div>
+        <div class="net-name">Réseau Trilingue</div>
+        <div class="net-desc">Curriculum marocain trilingue de haute qualité dans les grandes métropoles.</div>
+        <div class="net-cities">📍 Casablanca · Rabat · Marrakech</div>
+      </div>
+      <div class="net-card aos">
+        <div class="net-logo">Léon l'Africain</div>
+        <div class="net-name">Réseau AEFE</div>
+        <div class="net-desc">Curriculum français homologué par l'AEFE — formation franco-marocaine d'excellence.</div>
+        <div class="net-cities">📍 Casablanca · Rabat</div>
+      </div>
+      <div class="net-card aos">
+        <div class="net-logo">Elbilia Skolar</div>
+        <div class="net-name">Réseau Bilingue Direct</div>
+        <div class="net-desc">Curriculum bilingue sous gestion directe — villes côtières et économiques.</div>
+        <div class="net-cities">📍 Casablanca · Tanger · El Jadida</div>
+      </div>
+      <div class="net-card aos">
+        <div class="net-logo">Dar Essalam</div>
+        <div class="net-name">Réseau Américain</div>
+        <div class="net-desc">Curriculum américain — Dar Essalam American School, référence internationale à Rabat.</div>
+        <div class="net-cities">📍 Rabat</div>
+      </div>
+      <div class="net-card aos">
+        <div class="net-logo">ESME & Les Cours</div>
+        <div class="net-name">Supérieur & Soutien</div>
+        <div class="net-desc">ESME — Enseignement supérieur & Cours Elbilia — Soutien scolaire spécialisé.</div>
+        <div class="net-cities">📍 Casablanca</div>
+      </div>
+    </div>
+
+    <div class="net-scientific aos">
+      <div>
+        <div class="net-sci-label">Comité Scientifique</div>
+        <div class="net-sci-title">Présidé par d'éminentes personnalités internationales</div>
+      </div>
+      <div class="net-sci-div"></div>
+      <p class="net-sci-desc">
+        Notamment Mme Najat Vallaud-Belkacem, ex-Ministre française de l'Éducation Nationale, et M. Soulaymane Kachani, Vice-Président de l'Université Columbia — garants de l'excellence pédagogique du Groupe EDC.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- News -->
+<section id="actualites">
+  <div class="container">
+    <div class="prog-header">
+      <div>
+        <div class="section-eyebrow">Vie de l'École</div>
+        <h2 class="section-h">Actualités &<br>Événements</h2>
+      </div>
+      <a href="#" class="btn-ghost" style="color:var(--navy);border-color:rgba(0,0,0,0.15);">Toutes les actualités →</a>
+    </div>
+
+    <div class="news-grid">
+      <div class="news-card aos">
+        <div class="news-img-wrap">
+          <div class="news-thumb tall">
+            <div class="news-bg b1 news-emoji">🎓</div>
+          </div>
+          <span class="news-tag">Résultats</span>
+        </div>
+        <div class="news-body">
+          <div class="news-date">Mai 2025</div>
+          <h3 class="news-title">100% de réussite au Baccalauréat — Session Juin 2025</h3>
+          <p class="news-desc">Pour la troisième année consécutive, l'ensemble de nos lycéens a obtenu le Baccalauréat marocain, dont plus de 80% avec mention. Une fierté pour toute la communauté scolaire d'Elbilia Youssoufia.</p>
+        </div>
+      </div>
+
+      <div class="news-card aos">
+        <div class="news-img-wrap">
+          <div class="news-thumb short">
+            <div class="news-bg b2" style="display:flex;align-items:center;justify-content:center;">
+              <span class="news-emoji sm">⚽</span>
+            </div>
+          </div>
+          <span class="news-tag">Sport</span>
+        </div>
+        <div class="news-body">
+          <div class="news-date">Avril 2025</div>
+          <h3 class="news-title">Tournoi inter-établissements EDC — Youssoufia remporte l'or</h3>
+          <p class="news-desc">Nos équipes se sont distinguées lors du tournoi sportif régional du réseau Elbilia.</p>
+        </div>
+      </div>
+
+      <div class="news-card aos">
+        <div class="news-img-wrap">
+          <div class="news-thumb short">
+            <div class="news-bg b3" style="display:flex;align-items:center;justify-content:center;">
+              <span class="news-emoji sm">📖</span>
+            </div>
+          </div>
+          <span class="news-tag">Pédagogie</span>
+        </div>
+        <div class="news-body">
+          <div class="news-date">Mars 2025</div>
+          <h3 class="news-title">Lancement du programme de lecture intensive en trois langues</h3>
+          <p class="news-desc">Nouveau programme de développement du goût de lire en arabe, français et anglais dès la primaire.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="section-eyebrow">Contact & Inscriptions</div>
+        <h2 class="section-h">Rejoignez<br>l'excellence<br>à Youssoufia</h2>
+        <p class="section-p">Notre équipe d'accueil est disponible pour répondre à toutes vos questions et vous accompagner dans le processus d'inscription.</p>
+
+        <div class="contact-items aos">
+          <div class="contact-row">
+            <div class="contact-ico">📍</div>
+            <div class="contact-txt">
+              <h4>Adresse</h4>
+              <p>Elbilia Gestion Déléguée Youssoufia<br>Ville de Youssoufia, Province de Youssoufia, Maroc</p>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-ico">📞</div>
+            <div class="contact-txt">
+              <h4>Téléphone</h4>
+              <p>+212 5XX XX XX XX<br>Lun–Ven : 8h00 – 17h00</p>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-ico">✉️</div>
+            <div class="contact-txt">
+              <h4>Email</h4>
+              <p>youssoufia@elbilia.ma<br>inscriptions.youssoufia@elbilia.ma</p>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-ico">🌐</div>
+            <div class="contact-txt">
+              <h4>Groupe EDC</h4>
+              <p>www.edc.ma<br>Av. Ahmed Charci, Casablanca</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form aos">
+        <h3 class="form-h">Demande d'information</h3>
+        <div class="form-row2">
+          <div class="fgrp">
+            <label>Prénom</label>
+            <input type="text" placeholder="Votre prénom">
+          </div>
+          <div class="fgrp">
+            <label>Nom</label>
+            <input type="text" placeholder="Votre nom">
+          </div>
+        </div>
+        <div class="fgrp">
+          <label>Email</label>
+          <input type="email" placeholder="exemple@email.com">
+        </div>
+        <div class="fgrp">
+          <label>Téléphone</label>
+          <input type="tel" placeholder="+212 6XX XXX XXX">
+        </div>
+        <div class="fgrp">
+          <label>Niveau scolaire concerné</label>
+          <select>
+            <option value="">Sélectionner le cycle</option>
+            <option>Préscolaire / Maternelle (2–4 ans)</option>
+            <option>Primaire (6–12 ans)</option>
+            <option>Collège (12–15 ans)</option>
+            <option>Lycée (15–18 ans)</option>
+            <option>Cours de soutien</option>
+          </select>
+        </div>
+        <div class="fgrp">
+          <label>Message</label>
+          <textarea placeholder="Votre message ou question..."></textarea>
+        </div>
+        <button class="btn-gold" style="width:100%;justify-content:center;">
+          Envoyer ma demande ✦
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Elbilia Gestion Déléguée</div>
+        <div class="city">Youssoufia — Maroc</div>
+        <p>Établissement scolaire d'excellence, opéré sous gestion déléguée du Groupe EDC, leader national de l'éducation privée au Maroc depuis plus de 60 ans.</p>
+        <div class="socials">
+          <a href="#" class="soc" aria-label="Facebook"><em>f</em></a>
+          <a href="#" class="soc" aria-label="Instagram">ig</a>
+          <a href="#" class="soc" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#about">Notre École</a></li>
+          <li><a href="#programmes">Nos Programmes</a></li>
+          <li><a href="#valeurs">Nos Valeurs</a></li>
+          <li><a href="#reseau">Réseau EDC</a></li>
+          <li><a href="#actualites">Actualités</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Cycles</h4>
+        <ul>
+          <li><a href="#programmes">Préscolaire</a></li>
+          <li><a href="#programmes">Primaire</a></li>
+          <li><a href="#programmes">Collège</a></li>
+          <li><a href="#programmes">Lycée</a></li>
+          <li><a href="#programmes">Soutien scolaire</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Liens utiles</h4>
+        <ul>
+          <li><a href="https://www.edc.ma" target="_blank">Groupe EDC</a></li>
+          <li><a href="#contact">Inscriptions 2025–26</a></li>
+          <li><a href="#contact">Nous Contacter</a></li>
+          <li><a href="#contact">Carrières</a></li>
+          <li><a href="#">Politique de confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Elbilia Gestion Déléguée Youssoufia — Membre du <a href="https://www.edc.ma" target="_blank">Groupe EDC</a>. Tous droits réservés.</p>
+      <p style="font-size:11.5px;color:rgba(255,255,255,0.3);">Youssoufia · Province de Youssoufia · Maroc</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Navbar scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Burger menu
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+let menuOpen = false;
+
+burger.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.classList.toggle('open', menuOpen);
+  const spans = burger.querySelectorAll('span');
+  if (menuOpen) {
+    spans[0].style.transform = 'translateY(6.5px) rotate(45deg)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'translateY(-6.5px) rotate(-45deg)';
+  } else {
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
+  }
+});
+
+document.querySelectorAll('.mob-link, .m-cta').forEach(a => {
+  a.addEventListener('click', () => {
+    menuOpen = false;
+    mobileMenu.classList.remove('open');
+    const spans = burger.querySelectorAll('span');
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
+  });
+});
+
+// ── Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('in'), i * 90);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.aos').forEach(el => observer.observe(el));
+
+// ── Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = 108;
+      window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+    }
+  });
+});
+
+// ── Counter animation for stats
+function animateCount(el, target, suffix) {
+  const start = performance.now();
+  const duration = 1800;
+  const frame = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const value = Math.floor(eased * target);
+    el.textContent = value + suffix;
+    if (progress < 1) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+const statsObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('[data-target]').forEach(el => {
+        const target = parseInt(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        animateCount(el, target, suffix);
+      });
+      statsObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.4 });
+
+const statsSection = document.getElementById('stats');
+if (statsSection) statsObserver.observe(statsSection);
+</script>
+</body>
+</html>
